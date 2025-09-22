@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TSU-web-5-lab</title>
+</head>
+<body>
+    <style>
+        :root{
+            --color-red: rgb(255, 75, 75);
+            --color-green: rgb(195, 243, 244);
+            --color-black: rgb(0, 0, 0);
+            --color-white: rgb(255, 255, 255);
+            --color-grey: rgb(61, 61, 61);
+
+            --color-green-1: rgb(112, 240, 73);
+            --color-green-3: rgb(80, 180, 50);
+            --color-green-5: rgb(50, 133, 17);
+
+            --color-green-bg: rgb(210, 230, 130);
+
+            --linear-gradient: linear-gradient(to bottom, var(--color-green-1), var(--color-green-3), var(--color-green-5));
+        }
+        *,
+        *::after,
+        *::before{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            color: var(--color-black);
+        }
+        .text-bold{
+            font-weight: bold;
+        }
+        .page{
+            height: 100dvh;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+        }
+        main{
+            height: fit-content;
+            margin: 0 auto;
+            width: 60%;
+            position: relative;
+        }
+        .item{
+            width: 100%;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            border-bottom: 1px solid var(--color-grey);
+            background-color: var(--color-green);
+            & > .item__panel{
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                & > button{
+                    outline: none;
+                    border: none;
+                    padding: 5px;
+                    
+                    background: linear-gradient(to bottom, var(--color-green-1), var(--color-green-3), var(--color-green-5));
+
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+
+                    & > span{
+                        color: var(--color-white);
+                    }
+                }
+            }
+        }
+        .item:hover{
+            background-color: var(--color-red);
+        }
+        dialog{
+            display: none;
+            border: none;
+            outline: none;
+            position: relative;
+        }
+        dialog[open]{
+            display: block;
+            margin: auto;
+            width: 50%;
+
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            align-items: center;
+
+            background-color: var(--color-green-bg);
+
+            & > .content{
+                white-space: pre-line;
+            }
+            & > header{
+                padding: 10px 0 0 0;
+                font-size: 30px;
+            }
+            padding: 10px;
+        }
+        dialog::backdrop{
+            background: rgba(255, 255, 255, 0.5);
+            border: none;
+        }
+    </style>
+    <div class="page">
+        <dialog>
+            <header class="text-bold"></header>
+            <div class="content"></div>
+        </dialog>
+        <main>
+            <div class="item">
+                <header class="text-bold">Новость 1</header>
+                <div class="item__content"><span class="inner-stext"></span></div>
+                <div class="item__panel"><button><span class="inner-btext"></span></button></div>
+            </div>
+            <div class="item">
+                <header class="text-bold">Новость 2</header>
+                <div class="item__content"><span class="inner-stext"></span></div>
+                <div class="item__panel"><button><span class="inner-btext"></span></button></div>
+            </div>
+            <div class="item">
+                <header class="text-bold">Новость 3</header>
+                <div class="item__content"><span class="inner-stext"></span></div>
+                <div class="item__panel"><button><span class="inner-btext"></span></button></div>
+            </div>
+        </main>
+    </div>
+</body>
+<script>
+    const sText = `Lorem ipsum dolor sit amet consectetur adipisicing elit. Amet asperiores aut nihil! Corporis debitis labore fugiat id, eligendi ratione veritatis!`;
+    const lText = `Lorem ipsum dolor sit amet consectetur adipisicing elit. Aperiam hic, ipsa, ullam, cupiditate eveniet at voluptate corrupti commodi nobis ratione voluptatem! Vel animi totam cupiditate doloribus ad ab exercitationem officia eveniet impedit? Deleniti quasi nisi consectetur perspiciatis quibusdam nostrum, enim perferendis nam, magni molestias recusandae id libero vitae, repudiandae praesentium.`;
+    const bText = `Открыть всплывающее меню`;
+
+    function setTextContent(selector, text) {
+        document.querySelectorAll(selector)
+        .forEach(el => {
+            el.textContent = text;
+        })
+    }
+
+    const mapIndexContent = {
+        0: {
+            title: 'Новость 1',
+            content: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Amet asperiores aut nihil! Corporis debitis labore fugiat id, eligendi ratione veritatis!\n Lorem ipsum dolor sit amet consectetur adipisicing elit. Aperiam hic, ipsa, ullam, cupiditate eveniet at voluptate corrupti commodi nobis ratione voluptatem! Vel animi totam cupiditate doloribus ad ab exercitationem officia eveniet impedit? Deleniti quasi nisi consectetur perspiciatis quibusdam nostrum, enim perferendis nam, magni molestias recusandae id libero vitae, repudiandae praesentium.'
+        },
+        1: {
+            title: 'Новость 2',
+            content: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. A alias \n Lorem ipsum dolor sit amet consectetur adipisicing elit. Aperiam hic, ipsa, ullam, cupiditate eveniet at voluptate corrupti commodi nobis ratione voluptatem! Vel animi totam cupiditate doloribus ad ab exercitationem officia eveniet impedit? Deleniti quasi nisi consectetur perspiciatis quibusdam nostrum, enim perferendis nam, magni molestias recusandae id libero vitae, repudiandae praesentium.'
+        },
+        2: {
+            title: 'Новость 3',
+            content: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Aperiam hic, ipsa, ullam, cupiditate eveniet at voluptate corrupti commodi nobis ratione voluptatem! Vel animi totam cupiditate doloribus ad ab exercitationem officia eveniet impedit? Deleniti quasi nisi consectetur perspiciatis quibusdam nostrum, enim perferendis nam, magni molestias recusandae id libero vitae, repudiandae praesentium.'
+        }
+    }
+
+    
+    
+
+    document.addEventListener('DOMContentLoaded', () => {
+        setTextContent('.inner-stext', sText);
+        setTextContent('.inner-ltext', lText);
+        setTextContent('.inner-btext', bText);
+
+        const dialog = document.querySelector('dialog');
+        const dialogElHeader = document.querySelector('dialog>header');
+        const dialogElContent = document.querySelector('dialog>.content');
+
+        document.querySelectorAll('button')
+        .forEach((el, index)=>{
+            el.addEventListener('click', () => {
+                dialogElHeader.textContent = mapIndexContent[index].title;
+                dialogElContent.textContent = mapIndexContent[index].content;
+                dialog.showModal();
+            })
+        })
+
+        dialog.addEventListener('click', (e) => {
+            if (e.target === dialog) dialog.close();
+        })
+    })
+</script>
+</html>
